@@ -64,15 +64,19 @@ function section(name,items){clear();btn('Table of Contents',index);el('h1',name
 function scene(name,items,i){clear();btn('Section contents',()=>section(name,items));const s=items[i];const nav=el('div');nav.className='nav';btn('Previous',()=>scene(name,items,i-1),nav).disabled=i===0;btn('Next',()=>scene(name,items,i+1),nav).disabled=i===items.length-1;el('small','Scene '+(i+1)+' / '+items.length);el('h1',s.title);if(s.period)el('p',s.period);el('p',s.body);if(s.location)el('small','Location: '+s.location+' (approximate)');if(s.source&&/^https?:\/\//.test(s.source))lectureLink(main,'Historical reference',s.source);if(window.L&&s.lat!==''&&s.lon!==''&&Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lon))){const m=el('div');m.id='map';map=L.map(m).setView([Number(s.lat),Number(s.lon)],5);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);L.circleMarker([Number(s.lat),Number(s.lon)]).addTo(map);el('small','Modern reference geography, not historical boundaries.')}}
 index()}catch(e){if(loading.isConnected){loading.textContent='Unable to load this library.';btn('Retry',()=>openLibrary(key))}}}
 // Full-length lectures are independent from the individual scene libraries.
-// Each of the three collections has its own Google Drive video.
-const fullLectureVideos={world:'1yqvId0CkQvHBTSUtiBwvn4aXOiVz9kh4',country:'',expanded:''};
+// Each lecture has its own Google Drive video.
+const fullLectureVideos={world:'1yqvId0CkQvHBTSUtiBwvn4aXOiVz9kh4',country:'',UK:'',US:'',China:'',Russia:'',India:''};
 const fullLectureSets=[
   ['world','World History','A chronological, map-based journey through early civilizations, empires, exploration, revolutions and the events that shaped the modern world.'],
   ['country','By Country','Explore the histories of countries and territories around the world, from their earliest societies through major milestones and modern development.'],
-  ['expanded','Expanded Country','A deeper study of the United Kingdom, United States, China, Russia and India, tracing their political, social and cultural development across the centuries.']
+  ['UK','United Kingdom','An expanded history of Britain, from its early societies and kingdoms to the development of the modern United Kingdom.'],
+  ['US','United States','An expanded history of the United States, from Indigenous societies and colonization through independence to modern America.'],
+  ['China','China','An expanded history of China, from early civilizations and dynasties to the modern era.'],
+  ['Russia','Russia','An expanded history of Russia, from early states and imperial expansion to the Soviet period and modern Russia.'],
+  ['India','India','An expanded history of India, from ancient civilizations and kingdoms through colonial rule, independence and modern India.']
 ];
 function lecturePage(){
-  clear();el('h1','Lectures');el('p','Explore history through three full-length, narrated video lectures with historical maps.');
+  clear();el('h1','Lectures');el('p','Explore history through seven full-length, narrated video lectures with historical maps.');
   fullLectureSets.forEach(([k,t,description])=>{
     const b=lectureRow(t,description,()=>watchLecture(k));
     const status=el('small',fullLectureVideos[k]?'Watch lecture':'Coming soon',b);
@@ -88,6 +92,6 @@ function watchLecture(key){
   lectureLink(main,'Open video in Google Drive','https://drive.google.com/file/d/'+id+'/view');
   lectureLink(main,'Download video','https://drive.google.com/uc?export=download&id='+encodeURIComponent(id));
 }
-function newWelcome(){clear();el('h1','Welcome');el('p','Explore 2,322 historical scenes across world history, 198 countries and territories, and five expanded country histories.');lectureRow('World History','819 scenes',()=>openLibrary('world'));lectureRow('By Country','1,003 scenes',()=>openLibrary('country'));lectureRow('Expanded Country','500 scenes',expandedLibrary);lectureRow('Lectures','3 full-length video lectures',lecturePage)}
+function newWelcome(){clear();el('h1','Welcome');el('p','Explore 2,322 historical scenes across world history, 198 countries and territories, and five expanded country histories.');lectureRow('World History','819 scenes',()=>openLibrary('world'));lectureRow('By Country','1,003 scenes',()=>openLibrary('country'));lectureRow('Expanded Country','500 scenes',expandedLibrary);lectureRow('Lectures','7 full-length video lectures',lecturePage)}
 ['Welcome','World History','By Country','Expanded Country','Lectures','Share This App','PLASS Apps','About Me'].forEach(s=>btn(s,()=>{drawer.hidden=true;s==='Welcome'?newWelcome():s==='World History'?openLibrary('world'):s==='By Country'?openLibrary('country'):s==='Expanded Country'?expandedLibrary():s==='Lectures'?lecturePage():info(s)},drawer,'item'));document.querySelector('#menu').onclick=()=>drawer.hidden=!drawer.hidden;document.addEventListener('fullscreenchange',()=>map&&map.invalidateSize());newWelcome();
 </script><script>window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.plassInstall=e});if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);</script></html>
